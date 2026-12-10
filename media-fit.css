@@ -1,0 +1,122 @@
+/* Field footage and interface captures should retain their full frame. */
+#results .test-media{
+  width:min(100%,89svh);
+  aspect-ratio:16/9;
+  justify-self:center;
+}
+#results.test-enhanced .test-media .test-layer{
+  object-fit:contain;
+  transform:none;
+}
+#walk-recording video{
+  width:min(100%,130svh);
+  height:auto;
+  aspect-ratio:1024 / 534;
+  max-height:none;
+  object-fit:contain;
+  margin-inline:auto;
+  border-radius:10px;
+}
+#mission .monitor{
+  width:min(100%,105svh);
+  justify-self:center;
+}
+#mission .monitor video.scene{
+  object-position:center 44%;
+}
+#specs .spec-preview{
+  width:min(100%,90svh);
+  margin-inline:auto;
+}
+.reference-slide img,.drawing-frame img{
+  width:auto;
+  height:auto;
+  max-width:100%;
+  aspect-ratio:auto;
+  justify-self:center;
+  margin-inline:auto;
+  background:transparent;
+}
+.reference-slide img{max-height:48svh}
+.drawing-frame img{max-height:49svh}
+.capture-slide img{
+  width:auto;
+  max-width:100%;
+  height:auto;
+  max-height:43svh;
+  justify-self:center;
+  background:transparent;
+}
+.capture-slide img[width="1650"]{max-height:48svh}
+dialog{
+  width:min(1440px,96vw);
+  max-height:94dvh;
+  overflow:hidden;
+}
+.media-toolbar{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:8px;
+  padding:5px 8px;
+  background:#111b21;
+}
+.media-toolbar button{float:none;padding:8px 12px;min-height:40px;color:white}
+.media-toolbar [data-media-close]{order:1}
+.media-toolbar button:focus-visible,.media-content:focus-visible{
+  outline:2px solid #ff885e;
+  outline-offset:-3px;
+}
+.media-content{
+  max-height:calc(94dvh - 50px);
+  overflow:auto;
+  overscroll-behavior:contain;
+}
+dialog .media-content img,
+dialog .media-content video{
+  width:auto;
+  height:auto;
+  max-width:100%;
+  max-height:calc(94dvh - 50px);
+  margin-inline:auto;
+}
+dialog.media-zoomed .media-content img{
+  width:max(200%,1000px);
+  max-width:none;
+  max-height:none;
+  margin:0;
+}
+
+@media(max-width:850px) and (orientation:portrait){
+  #results .test-media{
+    height:auto;
+    width:min(100%,59svh);
+    margin-inline:auto;
+  }
+
+}
+
+@media(max-width:760px){
+  .reference-slide img,.drawing-frame img{max-height:min(31svh,51vw)}
+  .capture-slide img{max-height:min(29svh,51vw)}
+  .capture-slide img[width="1650"]{max-height:33svh}
+  .walk-frames{
+    width:min(100%,54svh);
+    margin-inline:auto;
+  }
+  .walk-screen figcaption{text-align:center}
+  #specs .spec-preview{width:min(100%,59svh)}
+}
+
+@media(max-height:590px) and (orientation:landscape){
+  #mission .monitor{width:min(100%,88svh)}
+  #results .test-media{width:min(100%,82svh)}
+}
+
+@media(max-width:370px){
+  nav{gap:8px}
+  nav strong{font-size:16px}
+  nav i{width:23px;height:18px;margin-right:5px}
+  nav .pill{padding-inline:13px;white-space:nowrap}
+  #reference-enlarge,#capture-enlarge{font-size:11px}
+}

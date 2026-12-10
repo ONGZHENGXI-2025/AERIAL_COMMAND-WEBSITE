@@ -1,0 +1,32 @@
+#specs{padding:0;background:#eef2f2;color:#111a1d;scroll-margin-top:var(--bar)}
+.spec-stage{padding:clamp(20px,4vh,52px) 5vw;background:radial-gradient(ellipse at 78% 46%,#fff 8%,#e9efef 72%);display:grid;grid-template-rows:auto 1fr auto;gap:clamp(16px,4vh,42px)}
+.spec-heading,.spec-controls,.spec-film figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.spec-heading a,.spec-film button,.spec-controls label{font-size:clamp(12px,1.1vw,16px)}
+.spec-heading a{border-bottom:1px solid #566569;padding-block:4px}
+.spec-layout{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,1.55fr);align-items:center;gap:5vw;min-height:0}
+#specs h2{margin:0 0 .25em;line-height:.9;font-size:clamp(60px,10vw,148px);letter-spacing:-.08em;animation:none}
+.spec-metrics{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,30px)}
+.spec-metrics div{display:flex;flex-direction:column-reverse;gap:6px;border-top:1px solid #849399;padding-top:12px}
+.spec-metrics dt{font-size:clamp(12px,1.1vw,16px)}
+.spec-metrics dd{margin:0;font-size:clamp(27px,3.6vw,55px);line-height:1;letter-spacing:-.045em;white-space:nowrap}
+.spec-metrics dd span{font-size:.5em;color:#405158;letter-spacing:0}
+.spec-film{margin:0;min-width:0}
+#specs .spec-preview{display:block;width:100%;height:auto;max-height:51svh;aspect-ratio:16/9;object-fit:contain;background:url(aircraft-folded.jpg) center / contain no-repeat;mix-blend-mode:multiply;margin:0}
+.spec-preview canvas{display:block;width:100%;height:100%;object-fit:contain}
+.spec-film figcaption{border-top:1px solid #a2abad;padding-top:12px}
+#spec-view{font:clamp(10px,1.1vw,14px) monospace}
+.spec-film button{border-radius:30px;padding:8px 12px;background:#141e22;color:#fff}
+.spec-controls input{margin:0;flex:1;min-width:0;accent-color:#d54119;cursor:ew-resize}
+@media(prefers-reduced-motion:no-preference) and (min-height:650px){
+  #specs.spec-enhanced{height:330svh}
+  .spec-enhanced .spec-stage{position:sticky;top:var(--bar);height:calc(100svh - var(--bar))}
+}
+@media(max-width:750px){
+  .spec-layout{grid-template-columns:1fr;gap:14px}
+  .spec-stage{gap:14px}
+  #specs h2{font-size:clamp(48px,12vw,80px)}
+  .spec-metrics{gap:8px 18px}
+  .spec-metrics div{padding-top:6px;gap:2px}
+  #specs .spec-preview{max-height:34svh}
+  .spec-heading small{font-size:10px}
+}

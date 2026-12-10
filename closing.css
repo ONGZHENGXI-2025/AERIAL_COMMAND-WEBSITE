@@ -1,0 +1,29 @@
+.closing{display:grid;grid-template-columns:minmax(0,1fr);isolation:isolate;background:#10191d;color:#f5f6f3}
+.closing-backdrop,.closing-content{grid-area:1/1}
+.closing-backdrop{height:100svh;align-self:start;position:sticky;top:0;overflow:clip;z-index:-1}
+.closing-field,.closing-flight,.closing-backdrop::after{position:absolute;inset:0}
+.closing-field{background:url(closing-field.jpg) center / cover;transform:scale(var(--closing-scale,1))}
+.closing-flight{background:url(closing-flight.jpg) 60% center / cover;opacity:var(--closing-blend,0)}
+.closing-backdrop::after{content:'';background:linear-gradient(90deg,#091218f5 0%,#091218c9 46%,#0912185c 100%),linear-gradient(0deg,#091218b8,transparent 60%)}
+.closing section{padding:clamp(36px,7svh,92px) 5vw;min-height:calc(100svh - var(--bar));display:grid;align-items:center;scroll-margin-top:var(--bar)}
+.closing-panel{max-width:1300px;width:100%;margin-inline:auto}
+.closing-panel h2{font-size:clamp(48px,8vw,132px);animation:none;line-height:.92;margin:14px 0 20px}
+.closing-panel p{opacity:1;color:#e0eaed;font-size:clamp(15px,1.35vw,22px)}
+.team-panel{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,4vw,72px);align-items:end}
+.team-roster ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+.team-roster li{font-size:clamp(14px,1.4vw,22px);border-top:1px solid #ffffff55;padding:12px 0}
+.team-roster p{font-size:14px;margin-top:8px}
+.closing-next{justify-self:start;border-bottom:1px solid #ffffff80;padding-block:7px;font-size:14px}
+.contact-panel h2{max-width:10ch}
+.contact-panel p + p{margin-top:14px}
+.closing-cta{display:inline-flex;min-height:48px;align-items:center;padding:12px 20px;margin-top:24px;border-radius:30px;background:#ff784d;color:#141a1c;font-weight:600;transition:background .2s ease}
+.closing-cta:hover{background:#ff9d7d}
+.closing :focus-visible{outline:2px solid white;outline-offset:5px}
+#contact{background:linear-gradient(0deg,#10191d,transparent 23%)}
+@media(max-width:750px){
+  .team-panel{grid-template-columns:1fr;gap:22px}
+  .closing section{padding-block:40px}
+  .closing-panel h2{margin-bottom:12px}
+  .closing-backdrop::after{background:#091218b8}
+  .closing-flight{background-position:55% center}
+}

@@ -1,0 +1,32 @@
+#flood{padding:0;scroll-margin-top:var(--bar);background:#081216}
+.flood-frame{position:relative;isolation:isolate;overflow:clip}
+.flood-water,.flood-shade,#flood video{position:absolute;inset:0;width:100%;height:100%;max-height:none;margin:0;z-index:-3}
+.flood-water{background:url(use0.jpg) 60% center/cover;transform:scale(var(--zoom,1))}
+#flood video{object-fit:cover;z-index:-2;opacity:var(--mix,0)}
+.flood-shade{z-index:-1;background:linear-gradient(90deg,#041014df,transparent 90%),linear-gradient(0deg,#081216,transparent 55%)}
+.flood-story,.flood-action{padding:6vh 5vw;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:calc(100svh - var(--bar))}
+#flood h2,#flood h3{animation:none;font-size:min(10vw,17svh);line-height:.91;letter-spacing:-.075em;margin:4vh 0;font-weight:500}
+#flood h3{font-size:min(7vw,11svh)}
+#flood h2 span,.flood-data strong{color:#ff6538}
+#flood p{max-width:48ch;font-size:clamp(16px,1.35vw,23px);opacity:1;margin:0 0 1em}
+#flood aside{font:12px/1.4 monospace;color:#cad3d6}
+#flood-play{padding:15px 23px;border-radius:40px;background:white;color:#101619;margin-top:8px}
+#flood-play:hover{background:#ff6538}
+.flood-data{padding:5vh 5vw 9vh;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;align-items:start}
+.flood-data strong{display:block;font-size:6vw;font-weight:500;letter-spacing:-.06em}
+.flood-data aside{grid-column:2/-1}
+@media(max-width:760px){
+#flood h2{font-size:17vw}#flood h3{font-size:11vw}
+.flood-data{grid-template-columns:1fr 1fr;gap:20px;font-size:14px}
+.flood-data small,.flood-data aside{grid-column:1/-1}
+.flood-data strong{font-size:12vw}
+.flood-shade{background:linear-gradient(0deg,#081216,#04101488 80%)}
+#flood small{font-size:10px}
+}
+@media(prefers-reduced-motion:no-preference) and (min-height:600px){
+#flood.scrolling .flood-frame{height:calc(100svh - var(--bar));position:sticky;top:var(--bar)}
+#flood.scrolling .flood-track{height:245svh}
+.scrolling .flood-action,.scrolling .flood-story{position:absolute;inset:0}
+.scrolling .flood-action{opacity:var(--after,0);transform:translateY(calc((1 - var(--after,0))*40px))}
+.scrolling .flood-story{opacity:var(--before,1);transform:translateY(calc((var(--before,1) - 1)*45px))}
+}

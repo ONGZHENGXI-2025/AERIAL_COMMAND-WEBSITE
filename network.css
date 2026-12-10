@@ -1,0 +1,50 @@
+#technology{height:740svh;padding:0;background:#091219}
+.network-stage{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:4svh 5vw;overflow:hidden;background:radial-gradient(ellipse at 74% 50%,#193240,#091219 68%)}
+.network-bar,.network-layout,.network-controls{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.network-bar{font-size:13px}
+.network-layout{min-height:0;gap:5vw}
+.network-description{width:33%;flex:none}
+#network-copy{display:grid}
+#network-copy article{grid-area:1/1;align-self:center;opacity:0;transform:translateY(15px);transition:opacity .28s,transform .45s}
+#network-copy article.active{opacity:1;transform:none}
+#network-copy h2{font-size:clamp(34px,4.3vw,84px);line-height:1;margin:17px 0;overflow-wrap:anywhere}
+#network-copy p{font-size:clamp(15px,1.2vw,20px);max-width:37ch}
+.signal{border-left:2px solid #ff6437;padding-left:15px;margin-top:3vh;display:grid;gap:6px}
+.signal span,#network-count{font:11px monospace;letter-spacing:.09em;text-transform:uppercase;color:#b3c7d0}
+.signal strong{font-size:clamp(16px,1.35vw,23px);letter-spacing:-.02em}
+#network-map{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));column-gap:9%;row-gap:12%;height:82%;max-height:53vw;flex:1;min-width:0;padding:1.5% 0;background:radial-gradient(#94b4c21c 1px,transparent 1px) center/17px 17px}
+#connections{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:-1}
+#connections path{fill:none;stroke:#54717e;stroke-width:1.5;opacity:.56;stroke-linejoin:round}
+#connections path.live{stroke:#ff7849;stroke-width:2.3;opacity:1;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .46s ease-out}
+#connections path.live.active{stroke-dashoffset:0}
+#connections circle{fill:#ffddae;filter:drop-shadow(0 0 4px #ff5a23)}
+.network-node{border:1px solid #57707d;background:#10212c;color:#d3e3eb;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;font-size:clamp(12px,1.17vw,22px);font-weight:600;letter-spacing:-.025em;transition:transform .42s,background .42s,border-color .42s,box-shadow .42s}
+.network-node span{font:10px monospace;letter-spacing:.04em;color:#a3bdc9}
+.network-node:hover,.network-node:focus-visible,.network-node.linked{border-color:#ff936e;color:white}
+.network-node[aria-current]{background:#ff6938;border-color:#ff936e;box-shadow:0 0 30px #ff582729;color:#101820;transform:scale(1.055)}
+.network-node[aria-current] span{color:#341707}
+.network-controls button{border:1px solid #ffffff65;border-radius:30px;width:42px;height:42px;font-size:20px}
+.network-controls button:hover{background:white;color:#091219}
+.network-controls button:disabled{opacity:.3}
+#network-play{width:102px;font-size:14px}
+.network-progress{height:2px;background:#ffffff2a;flex:1}
+.network-progress span{display:block;background:#ff6634;height:100%;transform-origin:left}
+@media(max-width:850px) and (orientation:portrait){
+.network-stage{padding:3svh 5vw}
+.network-layout{flex-direction:column;align-items:stretch;gap:2svh;padding:2svh 0}
+.network-description{width:100%}
+#network-copy article{align-self:start}
+#network-copy h2{font-size:min(8vw,5.1svh);margin:8px 0}
+#network-copy p{font-size:clamp(13px,1.83svh,17px);line-height:1.36;max-width:52ch}
+.signal{margin-top:1.5svh;display:flex;align-items:center;gap:8px;padding-left:8px}
+.signal span{font-size:9px}.signal strong{font-size:13px}
+#network-map{width:100%;height:auto;max-height:none;column-gap:8%;row-gap:11%}
+.network-node{font-size:clamp(10px,2.8vw,16px);gap:3px}
+.network-node span{font-size:9px}
+.network-bar{gap:9px;font-size:11px}
+.network-bar small{max-width:52%;line-height:1.4}
+.network-controls button{height:36px;width:36px}
+#network-play{width:78px;font-size:12px}
+}
+@media(max-height:560px){.network-stage{padding:2svh 5vw}.network-node span,#network-copy small{display:none}.network-node{font-size:11px}#network-copy h2{font-size:6vh;margin:8px 0}#network-copy p{font-size:12px}.signal{margin-top:8px}.signal strong{font-size:13px}.network-controls button{height:32px;width:32px}}
+@media(prefers-reduced-motion:reduce){#technology{height:auto}.network-stage{position:relative;top:0}.network-stage *{transition:none!important}}

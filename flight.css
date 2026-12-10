@@ -1,0 +1,63 @@
+:root{--bar:79px;--orange:#ff6437}
+.journey{height:415svh;background:#0a1116}
+.stage{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));min-height:0;background:#0b1219;color:#fcfcf8;padding:0;isolation:isolate;overflow:hidden}
+.sky,.orbit,#aircraft,.story,.intro,.rail{position:absolute}
+.sky{inset:0;background:radial-gradient(ellipse at 73% 45%,#435464 0%,#202d38 35%,#0a1117 78%);z-index:-4}
+.sky:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 97%,#ffffff09 98%),linear-gradient(90deg,transparent 97%,#ffffff09 98%);background-size:64px 64px;mask-image:linear-gradient(90deg,transparent 20%,black)}
+.orbit{z-index:-3;width:min(44vw,66vh);aspect-ratio:1;top:46%;left:71%;border-radius:50%;background:linear-gradient(155deg,#ff8256,#f34516 65%,#ab210a);box-shadow:0 0 95px #ff54192e;transform:translate(-50%,-50%)}
+.orbit:before,.orbit:after{content:'';position:absolute;inset:-8%;border:1px solid #fffb;border-radius:50%;opacity:.29}
+.orbit:after{inset:-14%;border:0;background:repeating-conic-gradient(#fff 0deg .2deg,transparent .2deg 3deg);mask:radial-gradient(closest-side,transparent 97%,black 97%)}
+#aircraft{display:block;inset:0;width:100%;height:100%;min-height:0;z-index:-1;pointer-events:none;--progress-bar-color:var(--orange);--progress-bar-height:2px;filter:drop-shadow(0 24px 24px #0005)}
+.intro,.story{left:5%;width:41%;top:46%;transform:translateY(-50%)}
+.intro{animation:enter .9s backwards}
+@keyframes enter{from{opacity:0;translate:0 20px}}
+.story article{position:absolute;top:0;transform:translateY(-50%);opacity:0;pointer-events:none}
+.stage h1{font-size:min(8.4vw,15vh);font-weight:600;line-height:.9}
+.stage h2{font-size:min(5.6vw,10vh);font-weight:500}
+.stage p{max-width:32vw;font-size:clamp(16px,1.32vw,23px);line-height:1.45}
+.rail{bottom:5%;left:5%;right:5%;display:flex;gap:24px;align-items:center;font:11px monospace;letter-spacing:1.4px;text-transform:uppercase}
+.track{flex:1;height:1px;background:#ffffff40}
+.track:after{content:'';display:block;background:var(--orange);width:var(--fill,0%);height:2px}
+.stage .hot{background:var(--orange);color:#111}
+.stage .hot:hover{background:white;transform:translateY(-3px)}
+.stage .actions a:hover,.rail a:hover{color:var(--orange)}
+#engineering model-viewer{background:radial-gradient(ellipse,#52616d,#111d27);border-radius:12px}
+@media(max-width:800px) and (orientation:portrait){
+.intro,.story{top:5%;width:90%;transform:none}
+.stage h1{font-size:min(13vw,9.4svh);margin:14px 0;line-height:.92}
+.stage h2{font-size:min(11vw,8svh);margin:18px 0}
+.stage p{max-width:490px;font-size:clamp(14px,2.1svh,19px)}
+.stage .actions{margin-top:16px}
+.stage .pill{padding:12px 17px}
+.story article{transform:none}
+.orbit{left:50%;top:71%;width:min(61vw,34svh)}
+.sky{background:radial-gradient(ellipse at 50% 72%,#405664,#101921 61%)}
+.rail{font-size:9px;gap:10px;letter-spacing:.8px;bottom:3%}
+}
+@media(max-height:530px){.stage p,.rail span{display:none}.stage h1,.stage h2{margin:10px 0}.stage .actions{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){.journey{height:auto}.stage{position:relative;top:0}.story,.rail{display:none}}
+.standby{position:absolute;inset:15% 2% 15% 45%;background:url(front.png) center/contain no-repeat;mix-blend-mode:multiply;transition:opacity .55s}
+.ready .standby{opacity:0}
+#aircraft{opacity:0;transition:opacity .65s;--progress-bar-height:0}
+.ready #aircraft{opacity:1}
+.takeoff{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#080e13;opacity:0;clip-path:circle(0%);pointer-events:none;z-index:2}
+@media(max-width:800px) and (orientation:portrait){.standby{inset:49% 9% 7%}}
+@media(prefers-reduced-motion:no-preference) and (min-height:540px){
+@supports (animation-timeline:view()){
+section>video,.gallery,.split>img:last-child{animation:wide linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+@keyframes wide{from{clip-path:inset(9% 16% round 24px);opacity:.42}to{clip-path:inset(0 round 0);opacity:1}}
+}}
+
+.stage .intro{pointer-events:none}
+.stage .intro .actions{pointer-events:auto}
+#aircraft{--progress-bar-color:transparent}
+@media(max-width:800px) and (orientation:portrait){
+.stage h1{font-size:min(13vw,8.4svh)}
+.stage p{font-size:clamp(14px,1.95svh,18px)}
+}
+@media(prefers-reduced-motion:reduce){
+.stage .intro{transform:translateY(-50%)}
+}
+@media(prefers-reduced-motion:reduce) and (max-width:800px) and (orientation:portrait){
+.stage .intro{transform:none}
+}

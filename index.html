@@ -1,0 +1,321 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Aerial Command — Team Hexa</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}body{margin:0;font:16px Arial,sans-serif;color:#101719;background:#f5f6f3}a,button{color:inherit;text-decoration:none;cursor:pointer;font:inherit}button{border:0;background:none;padding:0}nav,footer,.row,header,.actions{display:flex;align-items:center;justify-content:space-between;gap:20px}nav{position:sticky;top:0;background:#f5f6f3ed;backdrop-filter:blur(15px);z-index:5;padding:17px 5%;font-size:14px;border-bottom:1px solid #18222624}strong{font-size:19px;letter-spacing:-.9px}i{display:inline-block;background:#fa5122;width:29px;height:22px;clip-path:polygon(0 100%,43% 0,59% 0,100% 100%,70% 100%,50% 48%,30% 100%);vertical-align:bottom;margin-right:8px}.pill{display:inline-flex;align-items:center;gap:18px;border-radius:40px;background:#141a1c;color:white;padding:14px 21px;font-size:14px;transition:.3s}.pill:hover,.hot{background:#fc5225;color:#111}header{isolation:isolate;position:relative;overflow:hidden;min-height:78svh;padding:6vw 5%;background:linear-gradient(170deg,#bfced7,#e6edf0 52%,#f5f6f3 83%)}header img{width:59%;position:absolute;right:0;top:48%;transform:translateY(-50%);mix-blend-mode:multiply;animation:hovering 6s ease-in-out infinite;z-index:-1}header:after{content:'';position:absolute;right:11%;bottom:8%;width:35%;height:6%;background:radial-gradient(ellipse,#16232932,transparent 70%);filter:blur(8px);z-index:-2}@keyframes hovering{50%{transform:translateY(-54%)}}h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.078em;font-weight:500;line-height:.94;margin:26px 0}h1{font-size:8vw}h2{font-size:clamp(42px,5.7vw,108px)}h3{font-size:24px;letter-spacing:-1px}p{max-width:620px;line-height:1.55;opacity:.81}header p{max-width:35vw;font-size:clamp(17px,1.4vw,26px)}small,summary span{font:12px monospace;letter-spacing:1px;text-transform:uppercase}small:before{content:'';display:inline-block;background:#fa5122;width:8px;height:8px;margin-right:10px}.actions{justify-content:start;margin-top:30px;flex-wrap:wrap;font-size:14px}.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:30px 5%;border-top:1px solid #8885;gap:24px}.stats b{display:block;font-size:clamp(32px,3vw,64px);letter-spacing:-.06em;font-weight:500;margin-bottom:6px}.stats div{font-size:14px}section{padding:7vw 5%}.dark{background:#101619;color:#f5f6f3}.split{display:grid;grid-template-columns:40% 55%;gap:5%;align-items:center}video,img,model-viewer{width:100%;display:block}model-viewer{height:56vh;min-height:340px}section video{max-height:72vh;background:black;margin:28px auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:28px 0}.grid img{cursor:zoom-in}summary{cursor:pointer;padding:20px 0;list-style:none;font-size:clamp(18px,1.55vw,30px);letter-spacing:-.03em}summary:after{content:'+';float:right}details[open] summary:after{content:'−'}details{border-top:1px solid #8995a35c}details p{padding-bottom:20px}details[open] summary,summary:hover,nav .row a:hover{color:#fa5627}details[open] p,dialog[open],#screen{animation:rise .45s ease-out}@keyframes rise{from{opacity:0;transform:translateY(15px)}}.sticky{position:sticky;top:120px;align-self:start}.gallery{margin-top:36px}.gallery button{border:1px solid #8995a3;border-radius:50%;width:45px;height:45px;font-size:22px}.gallery img{max-height:70vh;object-fit:contain;margin:20px 0;cursor:zoom-in}dialog{padding:0;border:none;background:#111;color:white;width:min(1100px,96vw);max-height:94vh}dialog::backdrop{background:#080d11df}dialog button{padding:12px 20px;float:right}dialog img,dialog video{max-height:81vh;object-fit:contain}footer{padding:32px 5%;flex-wrap:wrap;font-size:14px}section>p{margin-bottom:28px}#engineering{background:white}#mission video{position:sticky;top:100px;align-self:start}.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+@media(max-width:800px){nav .row{display:none}nav strong{font-size:16px}nav .pill{padding:12px}header{align-items:start;padding:48px 5% 65vw}header img{width:96%;top:auto;bottom:0;right:2%;transform:none;animation:none}header:after{display:none}h1{font-size:16vw}header p{max-width:100%}.split,.grid,.stats{grid-template-columns:1fr 1fr}.split,.grid{display:block}.grid>*{margin:20px 0}section{padding:65px 5%}.sticky,#mission video{position:static}.actions{gap:14px}small{font-size:10px}.gallery .row{gap:5px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style><link rel=stylesheet href="flight.css?v=full-airframe"><link rel=stylesheet href=mission.css><link rel=stylesheet href=assembly.css><link rel=stylesheet href=delivery.css><link rel=stylesheet href=network.css><link rel=stylesheet href=control.css><link rel=stylesheet href=results.css><link rel=stylesheet href=applications.css><link rel=stylesheet href=flood.css><link rel="stylesheet" href="walkthrough.css"><link rel="stylesheet" href="specs.css"><link rel="stylesheet" href="drawings.css"><link rel="stylesheet" href="system-reference.css"><link rel="stylesheet" href="captures.css"><link rel="stylesheet" href="closing.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="media-fit.css?v=full-airframe">
+<nav><a href="#top"><strong><i></i>Aerial Command</strong></a><div class=row><a href="#mission">Mission</a><a href="#engineering">Engineering</a><a href="#technology">Technology</a><a href="#control">Dashboard</a><a href="#results">Field tests</a><a href="#applications">Applications</a></div><a class=pill href="#contact">Request demo ↗</a></nav>
+<div id=top class=journey><header class=stage>
+<div class=sky></div><div class=orbit></div>
+<div class=standby></div><video class=takeoff muted playsinline preload=metadata src="flight.mp4"></video><model-viewer orientation="0deg -90deg 0deg" id=aircraft auto-rotate-delay="0" rotation-per-second="-24deg" loading=eager reveal=auto src="drone.glb" alt="X6120 flight assembly" camera-orbit="-32deg 64deg 87%" interpolation-decay="55" exposure=".87" interaction-prompt="none"></model-viewer>
+<div class=intro><small>Team Hexa / Universiti Malaya</small><h1>Aerial<br>Command</h1><p>An AI-assisted rescue drone that locates people in floods, delivers life jackets and guides rescue teams to them.</p><div class=actions><button class="pill hot" id=watch>▶　Watch video</button><a href="#mission">Run mission ↓</a></div></div><div class=story aria-live=off>
+<article><small>01 / Airframe</small><h2>Six rotors.<br>One metre across.</h2><p>The X6120 carries the camera, onboard computer and emergency supplies on a single aircraft.</p></article>
+<article><small>02 / Aerial vision</small><h2>Eyes on<br>the ground.</h2><p>A two-axis gimbal turns the camera from a forward search to an overhead view for mapping.</p></article>
+<article><small>03 / Aid delivery</small><h2>Four bays.<br>Eight life jackets.</h2><p>The aircraft can reach isolated groups with flotation equipment while ground teams make their way in.</p></article>
+</div>
+<div class=rail><a href="#field">↓　 Scroll to fly</a><div class=track></div><span>X6120　/　HEXACOPTER</span></div>
+</header></div><div id=field></div>
+<div class=stats><div><b>03</b>Autonomous test flights</div><div><b>924 s</b>Aerial footage processed</div><div><b>11/11</b>Waypoints executed</div><div><b>TRL 6</b>Prototype readiness</div></div>
+<section id="flood" class="dark" aria-label="Flood response">
+<div class="flood-frame">
+<div class="flood-water"></div>
+<video muted playsinline loop preload="metadata" src="flight.mp4" aria-hidden="true"></video>
+<div class="flood-shade"></div>
+<div class="flood-story"><small>Flood response　 /　 Taman Sri Muda, 2021</small>
+<h2>Every hour<br>counts<span>.</span></h2>
+<p>During the 2021 floods, families in Taman Sri Muda waited on rooftops for up to four days.</p>
+<aside>AI-generated illustration</aside></div>
+<div class="flood-action"><small>Field footage　 /　 Aerial Command</small>
+<h3>Above the flood.</h3>
+<p>When roads disappear under water, teams still scan video by eye, relay positions by radio and plan supply routes manually. Without a shared view, agencies can struggle to coordinate.</p>
+<p>Aerial Command brings detection, GPS coordinates, aid delivery and dispatch into one workflow.</p>
+<button id="flood-play">▶　Watch the test flight</button></div>
+</div>
+<div class="flood-data"><small>Why access breaks down</small><div><strong>14.7%</strong>of urban roads inundated</div><div><strong>44.8%</strong>of trips disrupted</div><aside>World Bank estimates cited by the project</aside></div>
+</section>
+<section id="mission" class="dark">
+<div class="console">
+<div class="mission-heading"><small>Rescue mission / Field demonstration</small><a href="#walkthrough">Explore walkthrough ↓</a></div>
+<div class="mission-body">
+<div id="narrative"></div>
+<div class="monitor">
+<div class="survey"><img src="survey.png" width="800" height="450" alt="Balloon groups on the test field"><div class="scan"></div></div>
+<div class="readout"><small id="source"></small><span id="count"></span></div>
+</div>
+</div>
+<div class="timeline"><button aria-label="Previous mission stage" id="backStage">←</button><div id="markers"></div><button aria-label="Next mission stage" id="forwardStage">→</button></div>
+</div></section>
+<section id="walkthrough" aria-labelledby="walk-title">
+<div class="walk-stage">
+  <div class="walk-header"><div><small>Mission walkthrough</small><h2 id="walk-title">From sighting to rescue.</h2></div><a href="#walk-recording">Skip to recording ↓</a></div>
+  <div class="walk-layout">
+    <div id="steps"></div>
+    <figure class="walk-screen"><div class="walk-frames" aria-hidden="true"></div><figcaption>Frames from the FloodGuard demo</figcaption></figure>
+  </div>
+  <div class="walk-nav" aria-label="Walkthrough navigation">
+    <button type="button" id="walk-prev" aria-label="Previous step">←</button>
+    <div class="walk-chapters" role="group" aria-label="Choose a step"></div>
+    <button type="button" id="walk-next" aria-label="Next step">→</button>
+  </div>
+</div>
+</section>
+<section id="walk-recording" aria-labelledby="walk-recording-title">
+ <div><small>Mission walkthrough</small><h2 id="walk-recording-title">Watch the recording.</h2><a class="pill" href="https://1drv.ms/v/c/1dfb9bad0fef5cbe/IQChdjQwVymxSaaT7TUf8TnsAcaayBWemM8jy_Er7BwQBDE?e=o37Ruy" target="_blank" rel="noopener">Full FloodGuard demo ↗</a></div>
+ <video controls playsinline preload="metadata" src="mission.mp4" width="1024" height="534" aria-label="FloodGuard mission walkthrough recording"></video>
+</section>
+<section id="engineering">
+<div class="assembly-stage">
+<div class="assembly-head"><small>Engineering / X6120</small><a href="#specs">Skip to specifications ↓</a></div>
+<div class="assembly-content">
+<div class="assembly-notes" aria-live="polite"></div>
+<div class="assembly-view">
+<model-viewer id="assembly" orientation="0deg -90deg 0deg" src="assembly.glb" animation-name="Assembly" animation-crossfade-duration="0" interpolation-decay="85" camera-orbit="-22deg 72deg 118%" poster="front.png" alt="Exploded view of the X6120 rescue aircraft" interaction-prompt="none" touch-action="pan-y" exposure=".91">
+<span slot="hotspot-part" data-position=".249m 1.02m -.377m" data-normal="0m 0m 1m" class="part-dot"></span>
+</model-viewer>
+<div class="assembly-tools"><button id="inspect" aria-pressed="false">Rotate freely</button><button id="reset">Reset view ↺</button><button id="spin" hidden>Start rotation</button></div>
+</div></div>
+<div class="parts-nav" aria-label="Aircraft components"></div>
+</div></section>
+<section id="specs" aria-labelledby="specs-title">
+<div class="spec-stage">
+  <div class="spec-heading"><small>Aircraft specifications</small><a href="#payload">Explore the supply box ↓</a></div>
+  <div class="spec-layout">
+    <div class="spec-copy">
+      <h2 id="specs-title">X6120</h2>
+      <dl class="spec-metrics">
+        <div><dt>Wheelbase</dt><dd>1,000 <span>mm</span></dd></div>
+        <div><dt>Empty weight</dt><dd>4.85 <span>kg</span></dd></div>
+        <div><dt>Full load</dt><dd>12 <span>kg</span></dd></div>
+        <div><dt>Effective payload</dt><dd>3–5 <span>kg</span></dd></div>
+      </dl>
+    </div>
+    <figure class="spec-film">
+      <div class="spec-preview"><canvas width="640" height="360" role="img" aria-label="X6120 airframe assembly"></canvas></div>
+      <figcaption>
+        <span id="spec-view">Folding airframe</span>
+        <button type="button" id="spec-watch">▶ Watch original video</button>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="spec-controls">
+    <label for="spec-timeline">Airframe sequence</label>
+    <input id="spec-timeline" type="range" min="0" max="1000" value="0">
+  </div>
+</div></section>
+<section id="payload">
+<div class="drop-stage">
+<div class="drop-top"><small>Life jacket delivery / 3D demonstration</small><a href="#mechanism">View diagrams ↓</a></div>
+<div class="drop-body">
+<div class="drop-copy" aria-live="polite"></div>
+<div class="drop-view">
+<model-viewer id="delivery" src="delivery.glb" animation-name="Lifeline" animation-crossfade-duration="0" interpolation-decay="48" interaction-prompt="none" camera-orbit="-32deg 67deg 108%" camera-target="0m 0m 0m" exposure="1.04" alt="Four sliding hatches open beneath the supply box and yellow life jacket packs fall away" poster="15.png"></model-viewer>
+</div></div>
+<div class="drop-nav"><div class="drop-steps"></div><button id="playDrop">▶ Play</button></div>
+</div></section>
+<section id="mechanism" aria-labelledby="mechanism-title">
+  <div class="drawing-stage">
+    <div class="drawing-top"><small>Design drawings</small><a href="#payload">↑ Back to the 3D demo</a></div>
+    <div class="drawing-layout">
+      <div class="drawing-copy">
+        <h2 id="mechanism-title">Four compartments for emergency aid</h2>
+        <dl class="drawing-capacity">
+          <div><dt>CAD prototype</dt><dd><strong>4</strong> mock life jacket packs</dd></div>
+          <div><dt>Later design</dt><dd><strong>Up to 8</strong> life jackets or aid packs</dd></div>
+        </dl>
+      </div>
+      <div class="drawing-gallery">
+        <div class="drawing-frames">
+          <figure class="drawing-frame active">
+            <img src="15.png" width="1920" height="1080" loading="lazy" alt="Original payload mechanism drawing with the rack-and-pinion design, CAD views and prototype photo">
+            <figcaption>The rack-and-pinion design, from CAD to prototype.</figcaption>
+          </figure>
+          <figure class="drawing-frame">
+            <img src="16.png" width="1920" height="1080" loading="lazy" alt="Original control interface and payload delivery diagram with the MG996R servo and waypoint sequence">
+            <figcaption>The control interface and MG996R servos used for life jacket delivery.</figcaption>
+          </figure>
+        </div>
+        <button type="button" class="drawing-enlarge">Enlarge drawing ↗</button>
+      </div>
+    </div>
+    <div class="drawing-nav" role="group" aria-label="Choose design drawing">
+      <button type="button" aria-pressed="true">Payload mechanism</button>
+      <button type="button" aria-pressed="false">Control interface</button>
+    </div>
+  </div>
+</section>
+<section id="technology" class="dark">
+<div class="network-stage">
+<div class="network-bar"><small>Software intelligence / Data flow</small><a href="#system-reference">Original diagrams ↓</a></div>
+<div class="network-layout">
+<div class="network-description">
+<div id="network-copy" aria-live="polite"></div>
+<div class="signal"><span id="signal-type"></span><strong id="signal-name"></strong></div>
+</div>
+<div id="network-map" role="group" aria-label="Select a component to follow its data">
+<svg id="connections" aria-hidden="true"></svg>
+</div>
+</div>
+<div class="network-bar network-controls">
+<button id="network-prev" aria-label="Previous component">←</button>
+<div class="network-progress"><span></span></div>
+<output id="network-count"></output>
+<button id="network-next" aria-label="Next component">→</button>
+<button id="network-play">▶ Play</button>
+</div>
+</div>
+</section>
+<section id="system-reference" class="dark" aria-labelledby="reference-title">
+<div class="reference-stage">
+  <div class="reference-top"><small>Software and systems</small><a href="#system-notes">Technical notes ↓</a></div>
+  <h2 id="reference-title">Inside the rescue network.</h2>
+  <div class="reference-slides">
+<figure class="reference-slide"><img src="labels.png" width="1920" height="1080" alt="Aircraft and sensors original project reference" loading="lazy"><figcaption><h3>Aircraft and sensors</h3><p>The X6120 carries the camera, flight electronics, onboard computer and supply box.</p></figcaption></figure>
+<figure class="reference-slide"><img src="flow.png" width="1920" height="901" alt="System flow original project reference" loading="lazy"><figcaption><h3>System flow</h3><p>The original diagram connects the aircraft, ground server, cloud and operator interface.</p></figcaption></figure>
+<figure class="reference-slide"><img src="7.png" width="1920" height="1080" alt="YOLOv8 detection original project reference" loading="lazy"><figcaption><h3>YOLOv8 detection</h3><p>YOLOv8 reads live frames, draws detections and streams annotated MJPEG to the dashboard.</p></figcaption></figure>
+<figure class="reference-slide"><img src="8.png" width="1920" height="1080" alt="Live dashboard original project reference" loading="lazy"><figcaption><h3>Live dashboard</h3><p>The dashboard displays the annotated video alongside counters that update independently of the stream.</p></figcaption></figure>
+<figure class="reference-slide"><img src="10.png" width="1920" height="1080" alt="DBSCAN clustering original project reference" loading="lazy"><figcaption><h3>DBSCAN clustering</h3><p>DBSCAN groups nearby detection centres and identifies isolated sightings.</p></figcaption></figure>
+<figure class="reference-slide"><img src="11.png" width="1920" height="1080" alt="Clustering results original project reference" loading="lazy"><figcaption><h3>Clustering results</h3><p>The reference compares live grouping with the adaptive radius used for captured images.</p></figcaption></figure>
+<figure class="reference-slide"><img src="system.png" width="1920" height="842" alt="System architecture original project reference" loading="lazy"><figcaption><h3>System architecture</h3><p>The system combines image detections and telemetry into mapped groups that responders can review.</p></figcaption></figure>
+  </div>
+  <div class="reference-actions">
+    <button type="button" id="reference-prev" aria-label="Previous reference">←</button>
+    <div class="reference-menu" role="group" aria-label="Choose a reference"></div>
+    <button type="button" id="reference-next" aria-label="Next reference">→</button>
+    <button type="button" id="reference-enlarge">Enlarge ↗</button>
+  </div>
+</div>
+</section>
+<section id="system-notes" class="dark" aria-labelledby="system-notes-title">
+  <h2 id="system-notes-title">Technical notes</h2>
+  <div class="reference-notes">
+    <div><h3>Software and data</h3><div id="tech"></div></div>
+    <div><h3>Hardware and interfaces</h3><div id="parts"></div></div>
+  </div>
+</section>
+<section id="control">
+<div class="control-stage">
+<div class="control-intro"><small>Mission control</small><h2>Take the controls.</h2><button id="enter-demo">Open interactive demo ↓</button></div>
+<div id="cockpit" role="region" aria-label="Interactive rescue dashboard">
+<div class="cockpit-head">
+<div><strong><i></i>Mission control</strong><span class="demo-tag">Simulation</span></div>
+<div><button id="reset-demo">Reset</button><button id="expand-demo" aria-label="Toggle full screen" aria-pressed="false">⛶</button></div>
+</div>
+<div class="cockpit-body">
+<div class="operations">
+<div class="mode-switch" role="group" aria-label="Dashboard view"><button data-mode="map">Mission map</button><button data-mode="vision">Camera</button><button data-mode="log">Activity</button></div>
+<div class="viewport">
+<div id="map-mode">
+<div class="plot"><div id="group-pins"></div></div>
+<div class="scale-buttons"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button></div>
+</div>
+<div id="vision-mode" hidden><video muted playsinline loop preload="metadata" controls poster="survey.png" src="trial1.mp4"></video><span>Recorded test flight</span></div>
+<div id="log-mode" hidden><h3>Mission activity</h3><ol id="activity"></ol></div>
+</div>
+<div class="cockpit-strip"><span id="location-label">Test field</span><span id="group-summary"></span></div>
+</div>
+<aside class="dispatch">
+<div class="dispatch-title"><strong>Rescue groups</strong><span id="total-groups"></span></div>
+<div id="group-list" role="group" aria-label="Select rescue group"></div>
+<div class="task">
+<div id="selection" aria-live="polite"></div>
+<label for="unit">Response team</label>
+<select id="unit"></select>
+<button id="advance-task"></button>
+</div>
+</aside>
+</div>
+</div>
+</div>
+</section>
+<section id="dashboard-gallery" aria-labelledby="capture-title">
+<div class="capture-stage">
+  <div class="capture-top"><small>Original dashboard screens</small><a href="#control">↑ Try the interactive demo</a></div>
+  <div class="capture-intro"><h2 id="capture-title">One map for every team.</h2><p>Operators follow live GPS positions, grouped coordinates, telemetry and mission progress.</p></div>
+  <div class="capture-slides">
+<figure class="capture-slide"><img src="ground1.jpg" width="1650" height="2550" alt="Original ground control screenshot" loading="lazy"><figcaption><h3>Ground control</h3><p>Review the vision feed and compare individual detections with grouped sightings.</p></figcaption></figure>
+<figure class="capture-slide"><img src="ground2.jpg" width="1650" height="2550" alt="Original flight telemetry screenshot" loading="lazy"><figcaption><h3>Flight telemetry</h3><p>Follow the aircraft’s position and flight status during a mission.</p></figcaption></figure>
+<figure class="capture-slide"><img src="rescue.jpg" width="1650" height="2550" alt="Original rescue coordination screenshot" loading="lazy"><figcaption><h3>Rescue coordination</h3><p>Use the shared view to track groups and coordinate responders.</p></figcaption></figure>
+<figure class="capture-slide"><img src="map.png" width="2489" height="1209" alt="Original mission dashboard screenshot" loading="lazy"><figcaption><h3>Mission dashboard</h3><p>The sample AUTO mission shows a validated release at waypoint 07 of 11 and healthy telemetry.</p></figcaption></figure>
+  </div>
+  <div class="capture-actions">
+    <button type="button" id="capture-prev" aria-label="Previous capture">←</button>
+    <div class="capture-menu" role="group" aria-label="Choose a dashboard capture"></div>
+    <button type="button" id="capture-next" aria-label="Next capture">→</button>
+    <button type="button" id="capture-enlarge">View full capture ↗</button>
+  </div>
+</div>
+</section>
+<section id="results" aria-label="Field test results">
+<div class="test-stage">
+<div class="test-top"><small>Field validation / TRL 6</small><button type="button" id="test-motion">Pause footage</button></div>
+<div class="test-layout">
+<div class="test-media">
+<video muted loop playsinline preload="metadata" src="trial0.mp4" poster="trial-line.jpg" aria-label="Line formation of balloon targets"></video>
+<video muted loop playsinline preload="metadata" src="trial1.mp4" poster="trial-groups.jpg" aria-label="Scattered balloon groups"></video>
+<img src="map.png" width="2489" height="1209" loading="lazy" alt="Recorded Mission Planner screen from the field trial">
+<span id="test-caption">Line formation / Test footage</span>
+</div>
+<div class="test-notes">
+<article><small>Flight trials</small><h2>Three flights.<br>924 seconds.</h2><p>The prototype processed aerial footage from three flights and generated a valid mission file each time. The team also tested autonomous supply release and live LTE synchronisation.</p></article>
+<article><small>Balloon targets</small><h2>Detection scores</h2><p>The team measured all four scores using balloons as stand-ins for people.</p>
+<div class="scores"><div>mAP@50 <b>88.9%</b></div><div>Precision <b>88.8%</b></div><div>Recall <b>86.9%</b></div><div>F1 score <b>87.8%</b></div></div></article>
+<article><small>Waypoint execution</small><h2>11 of 11</h2><p>The aircraft executed all 11 waypoints across the three flights. The team reported position errors of <b>2.54–2.85 metres</b> per waypoint.</p><div id="waypoint-strip" aria-hidden="true"></div><p>Next trials will independently survey target positions and test detection with people, muddy water, rain, darkness and loss of mobile coverage.</p></article>
+</div></div>
+<div class="test-tabs" role="group" aria-label="Field trial results"><button>Flight trials</button><button>Detection</button><button>Waypoints</button></div>
+</div></section>
+<section id="applications" aria-label="Applications gallery">
+<div class="use-stage">
+<div class="use-images" aria-hidden="true"></div>
+<div class="use-top"><small>Applications</small><a href="#team">Meet the team ↓</a></div>
+<div id="uses" aria-live="polite"></div>
+<div class="use-bottom">
+<div class="use-tools"><span id="use-counter"></span><span>AI-generated illustrations</span><button id="use-prev" aria-label="Previous application">←</button><button id="use-next" aria-label="Next application">→</button></div>
+<div class="use-menu" role="group" aria-label="Choose application"></div>
+</div></div></section>
+<div class="closing">
+  <div class="closing-backdrop" aria-hidden="true">
+    <div class="closing-field"></div>
+    <div class="closing-flight"></div>
+  </div>
+  <div class="closing-content">
+    <section id="team" aria-labelledby="team-title">
+      <div class="closing-panel team-panel">
+        <div class="closing-intro">
+          <small>Universiti Malaya</small>
+          <h2 id="team-title">Meet Team Hexa.</h2>
+          <p>The team behind Aerial Command and FloodGuard Technologies.</p>
+        </div>
+        <div class="team-roster">
+          <ul aria-label="Team members">
+            <li>Tan Soon Seng</li>
+            <li>Eugene Ang Soosay</li>
+            <li>Teoh Yan Khai</li>
+            <li>Tan Hui Shi</li>
+            <li>Ong Zheng Xi</li>
+            <li>Lee Jia Shern</li>
+          </ul>
+          <p>Mentored by Khairi Faiz</p>
+        </div>
+        <a class="closing-next" href="#contact">Request a demo ↓</a>
+      </div>
+    </section>
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="closing-panel contact-panel">
+        <small>FloodGuard Technologies</small>
+        <h2 id="contact-title">Plan a demonstration.</h2>
+        <p>Our Universiti Malaya team is exploring flood-response pilots in Malaysia and Japan, including Mabi in Kurashiki, and partnerships in Vietnam.</p>
+        <p>The proposed retrofit combines existing aircraft with a camera pod, software and ongoing maintenance.</p>
+        <a class="closing-cta" href="mailto:tansoonseng2710@gmail.com?subject=Aerial%20Command%20demonstration">Request a demo by email ↗</a>
+      </div>
+    </section>
+  </div>
+</div>
+<footer>© 2026 FloodGuard Technologies <a href="mailto:tansoonseng2710@gmail.com">tansoonseng2710@gmail.com</a><a href="https://www.linkedin.com/in/tan-soon-seng-4b2b97297/">LinkedIn ↗</a> GitHub coming soon <a href="#top">Back to top ↑</a></footer>
+<dialog aria-label="Media viewer">
+  <aside class="media-toolbar">
+    <button type="button" data-media-close>Close ✕</button>
+    <button type="button" data-media-zoom aria-pressed="false" hidden>Zoom in</button>
+  </aside>
+  <div class="media-content"></div>
+</dialog>
+<script type=module src=viewer.js></script><script src=main.js></script><script src="flight.js?v=full-airframe"></script><script src="mission.js"></script><script src="assembly.js"></script><script src="delivery.js"></script><script src="network.js"></script><script src="control.js"></script><script src="results.js"></script><script src="applications.js"></script><script src="flood.js"></script><script src="walkthrough.js"></script><script src="specs.js"></script><script src="drawings.js"></script><script src="system-reference.js"></script><script src="captures.js"></script><script src="closing.js"></script></html>

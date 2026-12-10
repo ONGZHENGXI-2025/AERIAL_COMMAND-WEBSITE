@@ -1,0 +1,39 @@
+#engineering{height:690svh;padding:0;background:#e8edef;color:#111a20;scroll-margin-top:0}
+.assembly-stage{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:4svh 5vw;background:radial-gradient(ellipse at 70% 49%,#fff,#e5ecef 72%);overflow:hidden}
+.assembly-head,.assembly-tools,.parts-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
+.assembly-head{position:relative;z-index:1}
+.assembly-content{display:grid;grid-template-columns:34% 66%;min-height:0}
+.assembly-notes{display:grid;align-items:center}
+.assembly-notes article{grid-area:1/1;opacity:0;transform:translateY(20px);transition:opacity .34s,transform .5s;pointer-events:none}
+.assembly-notes article.active{opacity:1;transform:none}
+.assembly-notes h2{font-size:clamp(39px,5vw,96px);line-height:.98;margin:18px 0}
+.assembly-notes p{font-size:clamp(15px,1.22vw,22px);max-width:35ch}
+.assembly-view{position:relative;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;padding-bottom:3svh}
+#engineering #assembly{background:transparent;height:100%;min-height:0;--poster-color:transparent;--progress-bar-color:#ff602d;--progress-bar-height:2px;pointer-events:none}
+#engineering #assembly[camera-controls]{pointer-events:auto}
+.assembly-tools{justify-content:center;flex-wrap:wrap}
+.assembly-tools button{padding:10px 16px;border-radius:30px;border:1px solid #17222b55}
+.assembly-tools button:first-child{background:#111b22;color:white}
+.assembly-tools button:hover,.assembly-tools button[aria-pressed=true]{background:#ff5a28;color:#101820}
+.part-dot{display:block;width:14px;height:14px;border:2px solid #fff;background:#ff521b;border-radius:50%;box-shadow:0 0 0 7px #ff531c42,0 0 0 1px #7d260a;transition:opacity .16s;pointer-events:none}
+.parts-nav{gap:5px}
+.parts-nav button{position:relative;flex:1;border-top:2px solid #b7c2c7;font-size:clamp(12px,1.1vw,18px);text-align:left;padding:15px 0 8px;color:#45545d}
+.parts-nav button:before{content:'';height:3px;position:absolute;inset:-2px 0 auto;background:#ff5621;transform-origin:left;transform:scaleX(var(--progress,0))}
+.parts-nav button[aria-current],.parts-nav button:hover{color:#111;font-weight:bold}
+.parts-nav span{display:block;font:11px monospace;margin-bottom:6px}
+#specs{background:white}
+@media(max-width:850px) and (orientation:portrait){
+.assembly-stage{padding:3svh 5vw}
+.assembly-content{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+.assembly-notes{padding-top:2svh}
+.assembly-notes h2{font-size:min(8vw,5.4svh);margin:9px 0}
+.assembly-notes p{font-size:clamp(13px,1.84svh,17px);max-width:50ch;line-height:1.4}
+.assembly-view{padding-bottom:2svh}
+.assembly-tools{gap:5px;font-size:12px}
+.assembly-tools button{padding:9px 11px}
+.parts-nav button{font-size:0;text-align:center;padding:14px 0}
+.parts-nav span{font-size:13px;margin:0}
+.assembly-head{font-size:11px}
+}
+@media(max-height:520px){.assembly-stage{padding:2svh 4vw}.assembly-notes h2{font-size:7svh;margin:6px 0}.assembly-notes p{font-size:12px}.parts-nav button{padding:8px 0;font-size:11px}.parts-nav span{display:none}.assembly-tools button{padding:6px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){#engineering{height:auto}.assembly-stage{position:relative;top:0}}
