@@ -5,22 +5,22 @@ const dropSteps = find('.drop-steps')
 const dropCopy = find('.drop-copy')
 const playDrop = find('#playDrop')
 const dropChapters = [
-  ['Load',0,'Packed for flight.','Four yellow packs sit inside the transparent housing. Each represents a folded life jacket in this CAD demonstration.'],
-  ['Open',1.48,'Under the box.','The view moves below the aircraft as the red panels slide apart. Each bay has its own hatch.'],
+  ['Load',0,'Packed for flight.','The revised CAD shows the closed red housing. The hatch and pack motion illustrates the four-bay release sequence.'],
+  ['Open',1.48,'Under the box.','The camera moves beneath the housing to show the illustrated hatches sliding open.'],
   ['Drop',2.55,'Life jackets fall free.','The packs clear the open bays and fall away from the aircraft. This slow-motion illustration shows the sequence of movement.'],
-  ['Clear',3.68,'Four empty bays.','The camera returns to the underside of the box. The open bays reveal the space where the packs were carried.'],
+  ['Clear',3.68,'Four empty bays.','The view holds beneath the box as the illustrated packs clear the aircraft.'],
   ['Close',5,'Hatches closed.','The panels slide back into place. Replay the sequence or scroll back to examine any part of the movement.']
 ]
 // Time in the CAD clip, azimuth, polar angle, radius and vertical framing.
 const dropShots = [
-  [0,-32,67,108,0],
-  [.83,-12,110,111,0],
-  [1.62,21,132,130,-.023],
-  [2.26,37,105,139,-.068],
-  [2.94,18,86,155,-.225],
-  [3.67,-18,121,134,-.026],
-  [4.65,-39,90,117,0],
-  [5,-32,67,108,0]
+  [0,-22,74,122,0],
+  [.83,-12,102,130,-.08],
+  [1.62,21,126,137,-.16],
+  [2.26,30,105,145,-.23],
+  [2.94,18,86,156,-.33],
+  [3.67,-18,111,142,-.18],
+  [4.65,-29,87,129,-.04],
+  [5,-22,74,122,0]
 ]
 let dropTime = 0
 let dropIndex = -1

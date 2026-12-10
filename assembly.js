@@ -6,16 +6,16 @@ const notes = find('.assembly-notes')
 const marker = find('.part-dot')
 const inspect = find('#inspect')
 const spin = find('#spin')
-// Marker locations are in metres after rotating the CAD model to Y-up.
+// Marker coordinates use the approved CAD export's centred, Y-up metres.
 const parts = [
-  ['Airframe','Inside the X6120.','Six arms span a one-metre wheelbase. Scroll to separate the assemblies, or select a component below to inspect it.',[.249,1.02,-.377],-22,72,118],
-  ['Motors','Six lift motors.','Each arm carries a motor and propeller assembly. The six units rise together here so you can see how they sit above the frame.',[.551,1.267,.139],-12,59,129,[.042,.15,.071]],
-  ['Battery','Flight power.','The 12S, 32,000 mAh lithium-polymer battery sits near the centre of the aircraft, keeping the mass of the power pack close to the frame.',[.709,.943,-.389],13,78,125,[.46,.055,0]],
-  ['Camera','A view ahead.','The forward-facing RGB camera sits on its own holder. It provides a fixed view while the camera below can turn independently.',[-.201,.976,-.084],-15,76,123,[-.45,-.025,.09]],
-  ['Jetson','Onboard vision.','The Jetson computer processes camera images on the aircraft. Its cover lifts away with the board to reveal their position above the supply box.',[.69,.661,-.338],18,83,124,[.44,-.08,.04]],
-  ['Gimbal','A second angle.','The team’s two-axis gimbal carries a second RGB camera. It can tilt and turn between forward search and overhead mapping views.',[-.219,.502,-.083],-12,84,123,[-.46,-.105,-.04]],
-  ['Supply box','Four aid bays.','The lower compartment holds up to eight life jackets or emergency packs. The box separates here to show how it fits beneath the electronics.',[.249,.279,-.377],8,85,132,[0,-.245,0]],
-  ['Assembly','Back together.','The camera, onboard computer and four-bay box share the X6120 frame. Select Rotate freely to inspect the assembled prototype from any angle.',null,-22,72,116]
+  ['Airframe','Inside the X6120.','Six arms and two landing skids support the electronics and the red supply box. Scroll to separate the assemblies, or choose a component below.',[.13,.21,.04],-22,73,120],
+  ['Motors','Six lift motors.','Each arm carries a motor and propeller. The six motor units lift away together in this view.',[.5,.263,0],-22,61,126,[.015,.145,0]],
+  ['Battery','Flight power.','The battery sits near the centre of the aircraft. This preview shows its external envelope.',[0,.121,-.018],14,78,122,[.295,.035,0]],
+  ['Avionics','Flight control and radio.','The team integrated the Cube Orange flight controller, Here3+ GNSS and UniRC 7 Pro radio. The CAD preview shows the hardware housings.',[.028,.36,-.048],-16,66,127,[-.247,.095,.015]],
+  ['Jetson','Onboard vision.','The Jetson Orin Nano runs detection on board. Its enclosure is shown below the central airframe.',[0,.113,.073],17,79,122,[.299,-.075,0]],
+  ['Gimbal','Search and mapping views.','The two-axis gimbal turns the RGB camera between forward search and overhead mapping views.',[-.114,-.284,.211],-18,82,126,[-.29,-.07,.065]],
+  ['Supply box','Four aid bays.','The later design allows up to eight life jackets or aid packs. The CAD preview shows the revised outer housing.',[0,-.211,.125],12,80,131,[0,-.22,0]],
+  ['Assembly','Back together.','The electronics, gimbal, landing gear and red supply box share the X6120 frame. Select Rotate freely to inspect the assembled preview.',null,-22,73,120]
 ]
 let partIndex = -1
 let manualView = false
@@ -91,8 +91,10 @@ function drawAssembly(time){
   marker.style.opacity = visible ? 1 : 0
   if(visible){
     const movement = parts[index][7]
-    const remaining = 1-ease(clamp((time-index+.84)/.7))
-    const point = movement ? anchor.map((v,i)=>v-movement[i]*remaining) : anchor
+    const progressIn = ease(clamp((time - index + .82) / .61))
+    const progressOut = ease(clamp((time - index - .2) / .58))
+    const displacement = progressIn * (1 - progressOut)
+    const point = movement ? anchor.map((coordinate, axis) => coordinate + movement[axis] * displacement) : anchor
     assembly.updateHotspot({name:'hotspot-part',position:point.map(v=>v+'m').join(' '),normal:'0m 0m 1m'})
   }
 }
