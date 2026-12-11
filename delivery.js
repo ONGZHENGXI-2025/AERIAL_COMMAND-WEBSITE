@@ -5,8 +5,8 @@ const dropSteps = find('.drop-steps')
 const dropCopy = find('.drop-copy')
 const playDrop = find('#playDrop')
 const dropChapters = [
-  ['Load',0,'Packed for flight.','The revised CAD shows the closed red housing. The hatch and pack motion illustrates the four-bay release sequence.'],
-  ['Open',1.48,'Under the box.','The camera moves beneath the housing to show the illustrated hatches sliding open.'],
+  ['Load',0,'Packed for flight.','The V3 cutaway shows four mock packs inside the red housing.'],
+  ['Open',1.48,'The hatches slide open.','The camera moves under the box as the pinions turn and the racks slide with the hatches.'],
   ['Drop',2.55,'Life jackets fall free.','The packs clear the open bays and fall away from the aircraft. This slow-motion illustration shows the sequence of movement.'],
   ['Clear',3.68,'Four empty bays.','The view holds beneath the box as the illustrated packs clear the aircraft.'],
   ['Close',5,'Hatches closed.','The panels slide back into place. Replay the sequence or scroll back to examine any part of the movement.']

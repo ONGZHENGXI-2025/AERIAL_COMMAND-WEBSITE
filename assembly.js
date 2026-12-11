@@ -11,10 +11,10 @@ const parts = [
   ['Airframe','Inside the X6120.','Six arms and two landing skids support the electronics and the red supply box. Scroll to separate the assemblies, or choose a component below.',[.13,.21,.04],-22,73,120],
   ['Motors','Six lift motors.','Each arm carries a motor and propeller. The six motor units lift away together in this view.',[.5,.263,0],-22,61,126,[.015,.145,0]],
   ['Battery','Flight power.','The battery sits near the centre of the aircraft. This preview shows its external envelope.',[0,.121,-.018],14,78,122,[.295,.035,0]],
-  ['Avionics','Flight control and radio.','The team integrated the Cube Orange flight controller, Here3+ GNSS and UniRC 7 Pro radio. The CAD preview shows the hardware housings.',[.028,.36,-.048],-16,66,127,[-.247,.095,.015]],
-  ['Jetson','Onboard vision.','The Jetson Orin Nano runs detection on board. Its enclosure is shown below the central airframe.',[0,.113,.073],17,79,122,[.299,-.075,0]],
-  ['Gimbal','Search and mapping views.','The two-axis gimbal turns the RGB camera between forward search and overhead mapping views.',[-.114,-.284,.211],-18,82,126,[-.29,-.07,.065]],
-  ['Supply box','Four aid bays.','The later design allows up to eight life jackets or aid packs. The CAD preview shows the revised outer housing.',[0,-.211,.125],12,80,131,[0,-.22,0]],
+  ['Avionics','Flight control and radio.','The team integrated the Cube Orange flight controller, Here3+ GNSS and UniRC 7 Pro radio. This view highlights the flight-controller enclosure.',[-.048,.21,.021],-16,66,127,[-.247,.095,.015]],
+  ['Jetson','Onboard vision.','The Jetson Orin Nano runs detection on board. The V3 preview shows its enclosure above the payload cradle.',[0,-.056,-.01],17,79,122,[.299,-.075,0]],
+  ['Gimbal','Search and mapping views.','The two-axis gimbal turns the RGB camera between forward search and overhead mapping views.',[-.109,-.283,.206],-18,82,126,[-.29,-.07,.065]],
+  ['Supply box','Four aid bays.','The later design allows up to eight life jackets or aid packs. The V3 preview shows the rounded housing and its mounting cradle.',[0,-.207,.137],12,80,131,[0,-.22,0]],
   ['Assembly','Back together.','The electronics, gimbal, landing gear and red supply box share the X6120 frame. Select Rotate freely to inspect the assembled preview.',null,-22,73,120]
 ]
 let partIndex = -1

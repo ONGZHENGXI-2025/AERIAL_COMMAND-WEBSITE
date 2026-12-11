@@ -36,7 +36,7 @@
 }
 @media(max-height:530px){.stage p,.rail span{display:none}.stage h1,.stage h2{margin:10px 0}.stage .actions{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){.journey{height:auto}.stage{position:relative;top:0}.story,.rail{display:none}}
-.standby{position:absolute;inset:15% 2% 15% 45%;background:url(approved-drone-poster.png) center/contain no-repeat;transition:opacity .55s}
+.standby{position:absolute;inset:15% 2% 15% 45%;background:url("approved-drone-poster.png?v=roof") center/contain no-repeat;transition:opacity .55s}
 .ready .standby{opacity:0}
 #aircraft{opacity:0;transition:opacity .65s;--progress-bar-height:0}
 .ready #aircraft{opacity:1}
