@@ -49,8 +49,6 @@ function updateFlightScene(){
     takeoff.pause()
   }
   if (!cut && takeoff.currentTime > 0) takeoff.currentTime = 0
-  const scale = mobile ? Math.min(.86, stage.clientHeight/stage.clientWidth*.58) : .67
-  aircraft.style.transform = mobile ? 'translateY(21%) scale('+scale+')' : 'translateX(21%) scale(.67)'
   chapters.forEach((chapter,index)=>{
     const start = [0,.08,.38,.68][index]
     const stop = [.05,.35,.65,.92][index]
@@ -65,9 +63,21 @@ function updateFlightScene(){
 }
 function fit(){
   document.documentElement.style.setProperty('--bar',find('nav').offsetHeight+'px')
+  const aspect = stage.clientWidth / Math.max(1,stage.clientHeight)
+  // Keep the swept rotor tips inside the right-hand column in narrower windows.
+  const scale = portrait.matches ? Math.min(.86, .58 / aspect) : Math.min(.67, .42 * aspect)
+  const position = portrait.matches ? 'translateY(21%)' : 'translateX(21%)'
+  aircraft.style.transform = position + ' scale(' + scale + ')'
   updateFlightScene()
 }
-window.addEventListener('scroll',updateFlightScene,{passive:true})
+let flightFrame = 0
+window.addEventListener('scroll', () => {
+  if (flightFrame) return
+  flightFrame = requestAnimationFrame(() => {
+    flightFrame = 0
+    updateFlightScene()
+  })
+}, {passive:true})
 window.addEventListener('scrollend',updateFlightScene)
 window.addEventListener('pageshow',fit)
 new ResizeObserver(fit).observe(find('nav'))
