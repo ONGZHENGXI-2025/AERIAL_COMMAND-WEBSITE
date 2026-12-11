@@ -40,8 +40,9 @@ function updateFlightScene(){
   disk.style.transform = 'translate(-50%,-50%) scale('+value(4)+') rotate('+progress*110+'deg)'
   const mobile = portrait.matches
   const cut = ease(clamp((progress-.88)/.12))
-  takeoff.style.clipPath = 'circle(' + cut*112 + '% at ' + (mobile?'50% 71%':'71% 46%') + ')'
-  takeoff.style.opacity = Math.min(1,cut*5)
+  takeoff.style.clipPath = mobile ? 'none' : 'circle(' + cut*112 + '% at 71% 46%)'
+  takeoff.style.opacity = mobile ? cut : Math.min(1,cut*5)
+  stage.style.setProperty('--footage-blend', mobile ? cut : 0)
   const visible = cut > 0 && stage.getBoundingClientRect().bottom > 0
   if (visible && takeoff.paused && !takeoff.ended) {
     takeoff.play().catch(()=>{})

@@ -61,3 +61,18 @@ section>video,.gallery,.split>img:last-child{animation:wide linear both;animatio
 @media(prefers-reduced-motion:reduce) and (max-width:800px) and (orientation:portrait){
 .stage .intro{transform:none}
 }
+
+@media(max-width:800px) and (orientation:portrait){
+  .takeoff{
+    inset:71% auto auto 50%;
+    width:min(90%,64svh);
+    height:auto;
+    max-height:42%;
+    aspect-ratio:16/9;
+    transform:translate(-50%,-50%);
+    border-radius:10px;
+  }
+  .ready #aircraft{opacity:calc(1 - var(--footage-blend,0))}
+  .orbit,.standby{opacity:calc(1 - var(--footage-blend,0))}
+  .ready .standby{opacity:0}
+}
