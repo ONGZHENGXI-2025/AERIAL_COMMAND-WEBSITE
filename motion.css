@@ -1,6 +1,6 @@
 /* Anchor links and pinned stages share the measured sticky header height. */
 html{scroll-padding-top:var(--bar);scroll-behavior:auto}
-#top,#field,main section,body section[id]{scroll-margin-top:0}
+#top,#field,main section,body section[id]{scroll-margin-top:0!important}
 
 /* Keep playback controls and labels stable while their footage comes into view. */
 #walk-recording video,.closing-panel h2{animation:none}

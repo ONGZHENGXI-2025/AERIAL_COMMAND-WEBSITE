@@ -15,8 +15,15 @@
   const motion = matchMedia('(prefers-reduced-motion: no-preference) and (min-height:560px)')
   const number = i => String(i+1).padStart(2,'0')
   let current = -1
+  let visibleImage = -1
   const slides = scenes.map(([title,copy,label],i) => {
-    const image = document.createElement('div')
+    const image = new Image()
+    image.alt = ''
+    if (i === 0) {
+      image.src = 'use0.jpg'
+      image.classList.add('current')
+      visibleImage = 0
+    }
     get('.use-images').append(image)
     const article = document.createElement('article')
     article.innerHTML = `<h2>${title}</h2><p>${copy}</p>`
@@ -39,11 +46,28 @@
     get('.use-menu').append(button)
     return {image,article,button}
   })
+  function loadImage(index) {
+    const slide = slides[index]
+    slide.image.src ||= 'use'+index+'.jpg'
+    slide.decoded ||= slide.image.decode().catch(() => slide.image.naturalWidth > 0)
+    return slide.decoded
+  }
+  async function showImage(index) {
+    const decoded = await loadImage(index)
+    if (current !== index || visibleImage === index || decoded === false) return
+    slides.forEach(({image},i) => {
+      image.classList.toggle('previous',i===visibleImage)
+      image.classList.toggle('current',i===index)
+    })
+    visibleImage = index
+  }
   function select(index) {
     if (index === current) return
     current = index
-    slides.forEach(({image,article,button},i) => {
-      image.classList.toggle('current',i===index)
+    showImage(index)
+    if (index > 0) loadImage(index-1)
+    if (index < slides.length-1) loadImage(index+1)
+    slides.forEach(({article,button},i) => {
       article.classList.toggle('current',i===index)
       article.inert = i!==index
       button.setAttribute('aria-pressed',String(i===index))
@@ -73,7 +97,6 @@
   const observer = new IntersectionObserver(([entry]) => {
     if (entry.isIntersecting) {
       sync()
-      slides.forEach(({image},i) => image.style.backgroundImage = 'url(use'+i+'.jpg)')
       window.addEventListener('scroll',sync,{passive:true})
     } else window.removeEventListener('scroll',sync)
   },{rootMargin:'100% 0px'})
